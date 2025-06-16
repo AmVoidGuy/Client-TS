@@ -10,9 +10,9 @@ export default class SeqType extends ConfigType {
     static instances: SeqType[] = [];
 
     seqFrameCount: number = 0;
-    seqFrames: Int16Array | null = null;
-    seqIframes: Int16Array | null = null;
-    seqDelay: Int16Array | null = null;
+    seqFrames: Int32Array | null = null;
+    seqIframes: Int32Array | null = null;
+    seqDelay: Int32Array | null = null;
     replayoff: number = -1;
     walkmerge: Int32Array | null = null;
     stretches: boolean = false;
@@ -31,13 +31,13 @@ export default class SeqType extends ConfigType {
             if (seq.seqFrameCount === 0) {
                 seq.seqFrameCount = 1;
 
-                seq.seqFrames = new Int16Array(1);
+                seq.seqFrames = new Int32Array(1);
                 seq.seqFrames[0] = -1;
 
-                seq.seqIframes = new Int16Array(1);
+                seq.seqIframes = new Int32Array(1);
                 seq.seqIframes[0] = -1;
 
-                seq.seqDelay = new Int16Array(1);
+                seq.seqDelay = new Int32Array(1);
                 seq.seqDelay[0] = -1;
             }
             this.instances[i] = seq;
@@ -47,9 +47,9 @@ export default class SeqType extends ConfigType {
     unpack(code: number, dat: Packet): void {
         if (code === 1) {
             this.seqFrameCount = dat.g1();
-            this.seqFrames = new Int16Array(this.seqFrameCount);
-            this.seqIframes = new Int16Array(this.seqFrameCount);
-            this.seqDelay = new Int16Array(this.seqFrameCount);
+            this.seqFrames = new Int32Array(this.seqFrameCount);
+            this.seqIframes = new Int32Array(this.seqFrameCount);
+            this.seqDelay = new Int32Array(this.seqFrameCount);
 
             for (let i: number = 0; i < this.seqFrameCount; i++) {
                 this.seqFrames[i] = dat.g2();
