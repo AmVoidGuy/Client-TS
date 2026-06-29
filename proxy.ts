@@ -7,7 +7,7 @@ const listenHost = Bun.env.LISTEN_HOST ?? '127.0.0.1';
 const listenPort = readPort('LISTEN_PORT', 8080);
 const upstreamHost = Bun.env.UPSTREAM_HOST ?? '127.0.0.1';
 const httpUpstreamHost = Bun.env.HTTP_UPSTREAM_HOST ?? upstreamHost;
-const httpUpstreamPort = readPort('HTTP_UPSTREAM_PORT', 80);
+const httpUpstreamPort = readPort('HTTP_UPSTREAM_PORT', 7001);
 const tcpUpstreamHost = Bun.env.TCP_UPSTREAM_HOST ?? upstreamHost;
 const tcpUpstreamPort = readPort('TCP_UPSTREAM_PORT', 43594);
 const publicRoot = resolve(import.meta.dir, 'public');
@@ -137,7 +137,7 @@ async function proxyHttp(req: Request): Promise<Response> {
     const targetUrl = new URL(`${sourceUrl.pathname}${sourceUrl.search}`, `http://${httpUpstreamHost}:${httpUpstreamPort}`);
 
     const headers = new Headers(req.headers);
-    headers.set('host', httpUpstreamPort === 80 ? httpUpstreamHost : `${httpUpstreamHost}:${httpUpstreamPort}`);
+    headers.set('host', httpUpstreamPort === 7001 ? httpUpstreamHost : `${httpUpstreamHost}:${httpUpstreamPort}`);
     headers.delete('connection');
     headers.delete('upgrade');
 
