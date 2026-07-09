@@ -3,11 +3,11 @@ import type { ServerWebSocket } from 'bun';
 import { stat } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
 
-const listenHost = Bun.env.LISTEN_HOST ?? '127.0.0.1';
+const listenHost = Bun.env.LISTEN_HOST ?? '0.0.0.0';
 const listenPort = readPort('LISTEN_PORT', 8080);
 const upstreamHost = Bun.env.UPSTREAM_HOST ?? '127.0.0.1';
 const httpUpstreamHost = Bun.env.HTTP_UPSTREAM_HOST ?? upstreamHost;
-const httpUpstreamPort = readPort('HTTP_UPSTREAM_PORT', 80);
+const httpUpstreamPort = readPort('HTTP_UPSTREAM_PORT', 7001);
 const tcpUpstreamHost = Bun.env.TCP_UPSTREAM_HOST ?? upstreamHost;
 const tcpUpstreamPort = readPort('TCP_UPSTREAM_PORT', 43594);
 const publicRoot = resolve(import.meta.dir, 'public');
